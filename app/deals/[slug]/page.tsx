@@ -116,126 +116,64 @@ export default async function DealPage({ params }: DealPageProps) {
   };
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(180deg, #050806 0%, #0a0f0b 52%, #050806 100%)",
-        color: "#f4f7f1",
-      }}
-    >
+    <>
       <SiteHeader />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-
-      <article
-        style={{
-          margin: "0 auto",
-          maxWidth: "1080px",
-          padding: "54px 24px 72px",
-        }}
-      >
-        <Link href="/#deals" style={{ color: "#9cff57", textDecoration: "none" }}>
-          ← Back to all deals
-        </Link>
-
-        <div
-          className="deal-detail-grid"
-          style={{
-            background: "linear-gradient(180deg, rgba(22, 26, 31, 0.98), rgba(16, 20, 25, 0.98))",
-            border: "1px solid rgba(156, 255, 87, 0.24)",
-            borderRadius: "18px",
-            display: "grid",
-            gap: "34px",
-            gridTemplateColumns: "minmax(260px, 0.9fr) minmax(0, 1.35fr)",
-            marginTop: "24px",
-            overflow: "hidden",
-            padding: "30px",
+      <main id="main-content" className="store-shell detail-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
-        >
-          <div
-            style={{
-              alignItems: "center",
-              background: "#090d0b",
-              borderRadius: "14px",
-              display: "flex",
-              justifyContent: "center",
-              minHeight: "340px",
-              padding: "20px",
-            }}
-          >
+        />
+
+        <Link href="/#deals" className="detail-back">← Back to deals</Link>
+
+        <article className="deal-detail-grid">
+          <div className="detail-photo">
             <Image
               src={deal.image}
               alt={name}
               width={520}
               height={420}
-              sizes="(max-width: 760px) 90vw, 42vw"
+              sizes="(max-width: 640px) 90vw, 42vw"
               unoptimized
-              style={{ height: "auto", maxHeight: "380px", objectFit: "contain", width: "100%" }}
             />
           </div>
 
-          <div style={{ alignSelf: "center" }}>
-            <p style={{ color: "#9cff57", fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.06em", margin: "0 0 12px", textTransform: "uppercase" }}>
-              {deal.category} · Featured listing
-            </p>
-            <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", lineHeight: 1.08, margin: "0 0 18px" }}>
-              {name}
-            </h1>
-            <p style={{ color: "#b9c3b6", lineHeight: 1.7, margin: "0 0 20px" }}>
-              {description}
-            </p>
-            <p style={{ color: "#d5ddd2", margin: "0 0 8px" }}>
-              Sold by <strong>{merchant}</strong>
-            </p>
-            {checkedDate && (
-              <p style={{ color: "#8f998d", fontSize: "0.9rem", margin: "0 0 24px" }}>
-                Feed last checked: {checkedDate}
-              </p>
-            )}
-            <p style={{ color: "#9cff57", fontSize: "2rem", fontWeight: 800, margin: "0 0 22px" }}>
-              {deal.price}
-            </p>
-            <AffiliateDealLink
-              deal={deal}
-              style={{
-                alignItems: "center",
-                background: "#9cff57",
-                borderRadius: "10px",
-                color: "#071006",
-                display: "inline-flex",
-                fontWeight: 800,
-                justifyContent: "center",
-                minHeight: "48px",
-                padding: "10px 20px",
-                textDecoration: "none",
-              }}
-            >
-              Check deal at {merchant} →
+          <div className="detail-copy">
+            <p className="detail-category">{deal.category}</p>
+            <h1>{name}</h1>
+            <div className="detail-facts">
+              <span>Sold by <strong>{merchant}</strong></span>
+              {checkedDate && <span>Feed checked {checkedDate}</span>}
+              {["Used", "Refurbished"].includes(deal.quality) && <span>{deal.quality}</span>}
+            </div>
+            <p className="detail-price">{deal.price}</p>
+            <AffiliateDealLink deal={deal} className="store-button store-button-featured detail-action">
+              View deal at {merchant} <span aria-hidden="true">↗</span>
             </AffiliateDealLink>
-            <p style={{ color: "#8f998d", fontSize: "0.82rem", lineHeight: 1.55, margin: "16px 0 0" }}>
-              Affiliate disclosure: we may earn a commission if you buy through this link, at no extra cost to you. Prices and availability can change at the retailer.
+            <p className="detail-disclosure">
+              We may earn a commission from this link, at no extra cost to you. Prices and availability may change at the retailer.
             </p>
           </div>
-        </div>
-        <nav aria-label="Related deals" style={{ marginTop: "32px" }}>
-          <h2>More UK tech deals</h2>
-          <ul>
-            {relatedDeals.map((other) => (
-              <li key={other.dealId} style={{ marginBottom: "12px" }}>
-                <Link href={`/deals/${other.slug}`} style={{ color: "#9cff57" }}>
-                  {other.cleanTitle || other.title} — {other.price}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </article>
+        </article>
 
+        {relatedDeals.length > 0 && (
+          <nav className="related-deals" aria-label="Related deals">
+            <h2>More UK tech deals</h2>
+            <ul>
+              {relatedDeals.map((other) => (
+                <li key={other.dealId}>
+                  <Link href={"/deals/" + other.slug}>
+                    {other.cleanTitle || other.title} <span>· {other.price}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

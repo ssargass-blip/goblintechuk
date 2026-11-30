@@ -1,19 +1,14 @@
 export function HeroSection() {
   return (
-    <section
-      className="hero-section"
-      style={{
-        minHeight: "clamp(560px, 62vw, 860px)",
-        padding: "40px",
-        backgroundImage:
-          "linear-gradient(90deg, rgba(15,17,21,0.32), rgba(15,17,21,0.08)), url('/goblin-wallpaper.webp')",
-        backgroundSize: "cover",
-        backgroundPosition: "center top",
-        backgroundRepeat: "no-repeat",
-        backgroundColor: "#050806",
-      }}
-    >
-      <h1 className="sr-only">GoblinTechUK - UK Tech Deal Hunter</h1>
+    <section className="store-hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <h1 id="hero-title">Good tech.<br /><em>Better prices.</em></h1>
+        <p>Find deals on laptops, phones, PC hardware and more from UK retailers.</p>
+        <div className="hero-actions">
+          <a className="hero-primary" href="#deals">Browse deals <span aria-hidden="true">↓</span></a>
+          <a className="hero-secondary" href="#offers">Retailer offers <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
   );
 }

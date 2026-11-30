@@ -9,11 +9,17 @@ export function AffiliateDealLink({
   children,
   deal,
   placement = "deal_page",
+  className,
+  ariaLabel,
+  trackAsTopDeal = false,
   style,
 }: {
   children: ReactNode;
   deal: PreparedDeal;
-  placement?: "deal_page";
+  placement?: Parameters<typeof trackDealClick>[1];
+  className?: string;
+  ariaLabel?: string;
+  trackAsTopDeal?: boolean;
   style?: CSSProperties;
 }) {
   return (
@@ -21,7 +27,9 @@ export function AffiliateDealLink({
       href={getAffiliateUrl(deal, placement)}
       target="_blank"
       rel="sponsored noopener noreferrer"
-      onClick={() => trackDealClick(deal, placement)}
+      className={className}
+      aria-label={ariaLabel}
+      onClick={() => trackDealClick(deal, placement, trackAsTopDeal)}
       style={style}
     >
       {children}

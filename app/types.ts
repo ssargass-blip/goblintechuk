@@ -30,4 +30,4 @@ export type PreparedDeal = Deal & {
   rankingScore: number;
 };
 
-export type SortOption = "newest" | "price-asc" | "price-desc" | "az" | "za";
+export type SortOption = "featured" | "newest" | "price-asc" | "price-desc" | "az" | "za";

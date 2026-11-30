@@ -55,10 +55,10 @@ export const metadata: Metadata = {
     siteName: "GoblinTechUK",
     images: [
       {
-        url: "/goblin-wallpaper.webp",
-        width: 1536,
-        height: 1024,
-        alt: "GoblinTechUK tech deal hunter wallpaper",
+        url: "/images/goblin-tech-hero.webp",
+        width: 1800,
+        height: 600,
+        alt: "GoblinTechUK studio scene with a keyboard, headphones and graphics card",
       },
     ],
     locale: "en_GB",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/goblin-wallpaper.webp"],
+    images: ["/images/goblin-tech-hero.webp"],
   },
 };
 

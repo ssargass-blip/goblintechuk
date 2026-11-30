@@ -1,45 +1,26 @@
-import Image from 'next/image';
-import Link from 'next/link';
-
-const navLinkStyle = {
-  color: '#cfd6cb',
-  textDecoration: 'none',
-};
+import Image from "next/image";
+import Link from "next/link";
 
 export function SiteHeader() {
   return (
-    <header
-      className='site-header'
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '25px 40px',
-        borderBottom: '1px solid #2a2d35',
-      }}
-    >
-      <Image
-        src='/goblin-icon.png'
-        alt='GoblinTechUK logo'
-        width={256}
-        height={171}
-        style={{
-          height: '70px',
-          width: 'auto',
-        }}
-      />
-
-      <nav className='site-nav' style={{ display: 'flex', gap: '25px' }}>
-        <Link href='/' style={navLinkStyle}>
-          Home
+    <header id="top" className="store-header">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="store-shell header-inner">
+        <Link href="/" className="store-brand">
+          <span className="brand-symbol">
+            <Image src="/goblin-icon.png" width={48} height={32} alt="" />
+          </span>
+          <span>GoblinTech<span className="brand-uk">UK</span></span>
         </Link>
-        <Link href='/#deals' style={navLinkStyle}>
-          Deals
+        <nav aria-label="Main navigation" className="store-nav">
+          <Link href="/#deals">Deals</Link>
+          <Link href="/#offers">Offers</Link>
+          <Link href="/#about">About</Link>
+        </nav>
+        <Link href="/#deal-search" className="header-search">
+          <span className="search-icon" aria-hidden="true" /><span>Search</span>
         </Link>
-        <Link href='/#about' style={navLinkStyle}>
-          About
-        </Link>
-      </nav>
+      </div>
     </header>
   );
 }
