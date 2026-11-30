@@ -24,6 +24,12 @@ test("Acer in a product URL never overrides the feed merchant", () => {
   }
 });
 
+test("Back Market product brands do not override the retailer logo", () => {
+  const deal = { merchant: "Back Market UK", source: "Back Market UK Awin Product Feed", link: "https://www.backmarket.co.uk/en-gb/p/samsung-galaxy" };
+  assert.equal(getStoreLogo(deal)?.src, "/images/partners/back-market.png");
+  assert.equal(getStoreLogo({ ...deal, merchant: "Laptop Outlet" })?.alt, "Laptop Outlet");
+});
+
 test("missing merchant falls back to feed identity and then URL hostname", () => {
   assert.equal(getStoreLogo({ source: "Laptop Outlet Awin Product Feed", link: "https://example.com/acer-pc" })?.alt, "Laptop Outlet");
   assert.equal(getStoreLogo({ source: "Legacy", link: "https://www.laptopoutlet.co.uk/acer-pc" })?.alt, "Laptop Outlet");

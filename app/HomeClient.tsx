@@ -1257,7 +1257,7 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
                   />
                 ) : (
                   <span style={{ color: "#cfd6cb", fontSize: "0.88rem", fontWeight: "bold" }}>
-                    {topDeal.source}
+                    {topDeal.merchant || topDeal.source}
                   </span>
                 )}
               </div>
@@ -1666,7 +1666,7 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
                           fontWeight: "bold",
                         }}
                       >
-                        {deal.source}
+                        {deal.merchant || deal.source}
                       </span>
                     )}
 
