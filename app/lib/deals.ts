@@ -60,6 +60,7 @@ export function getAwinMerchantId(deal: Deal) {
 
   if (merchant === "honor uk" || merchant === "honor") return "28529";
   if (merchant === "back market uk") return "25205";
+  if (merchant === "back to the office") return "61655";
   if (merchant === "acer" || link.includes("store.acer.com")) return "12590";
   if (merchant === "box" || merchant === "box.co.uk" || link.includes("box.co.uk")) return "100685";
   if (merchant === "aliexpress" || link.includes("aliexpress.")) return "7035";

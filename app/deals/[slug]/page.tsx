@@ -146,7 +146,7 @@ export default async function DealPage({ params }: DealPageProps) {
             <div className="detail-facts">
               <span>Sold by <strong>{merchant}</strong></span>
               {checkedDate && <span>Feed checked {checkedDate}</span>}
-              {["Used", "Refurbished"].includes(deal.quality) && <span>{deal.quality}</span>}
+              {["Used", "Refurbished", "Open Box"].includes(deal.quality) && <span>{deal.quality}</span>}
             </div>
             <p className="detail-price">{deal.price}</p>
             <AffiliateDealLink deal={deal} className="store-button store-button-featured detail-action">

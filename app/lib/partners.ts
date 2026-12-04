@@ -1,6 +1,7 @@
 import type { Deal } from "../types";
 
 const partners = [
+  { alt: "Back to the Office", src: "/images/partners/back-to-the-office.png", aliases: ["back to the office"], host: "backtotheoffice.co.uk", source: "Back to the Office Awin", crop: true },
   { alt: "Back Market UK", src: "/images/partners/back-market.png", aliases: ["back market uk", "back market"], host: "backmarket.co.uk", source: "Back Market UK Awin" },
   { alt: "HONOR UK", src: "/images/partners/honor.png", aliases: ["honor uk", "honor"], host: "honor.com", source: "HONOR UK Awin" },
   { alt: "Acer", src: "/images/partners/acer.webp", aliases: ["acer", "acer uk"], host: "store.acer.com", source: "Acer UK Awin" },

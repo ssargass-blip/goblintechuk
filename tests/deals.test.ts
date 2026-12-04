@@ -77,6 +77,14 @@ test("Back Market UK links route through its Awin programme", () => {
   assert.equal(affiliateUrl.searchParams.get("ued"), deal.link);
 });
 
+test("Back to the Office links route through its Awin programme", () => {
+  const deal = { ...fixture, merchant: "Back to the Office", link: "https://www.backtotheoffice.co.uk/products/test" };
+  const affiliateUrl = new URL(getAffiliateUrl(deal, "product_grid"));
+  assert.equal(affiliateUrl.searchParams.get("awinmid"), "61655");
+  assert.equal(affiliateUrl.searchParams.get("ued"), deal.link);
+  assert.equal(affiliateUrl.searchParams.get("clickref2"), "product_grid");
+});
+
 test("HONOR UK links route through its Awin programme", () => {
   const deal = prepareDeal({ ...fixture, merchant: "HONOR UK", source: "HONOR UK Awin Product Feed", link: "https://www.honor.com/uk/tablets/honor-magicpad/" });
   const url = new URL(getAffiliateUrl(deal, "deal_page"));

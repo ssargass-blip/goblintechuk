@@ -50,7 +50,7 @@ function Merchant({ deal }: { deal: PreparedDeal }) {
   const merchant = deal.merchant || deal.source;
   return (
     <span className="merchant">
-      {logo && <Image className="merchant-logo" src={logo.src} alt="" width={58} height={22} />}
+      {logo && <Image className="merchant-logo" src={logo.src} alt="" width={58} height={22} style={logo.crop ? { objectFit: "cover" } : undefined} />}
       <span>{merchant}</span>
     </span>
   );
@@ -84,7 +84,7 @@ function ProductCard({
 }) {
   const title = deal.cleanTitle || deal.title;
   const checked = formatDate(deal.lastCheckedAt || deal.timestamp);
-  const condition = ["Used", "Refurbished"].includes(deal.quality) ? deal.quality : null;
+  const condition = ["Used", "Refurbished", "Open Box"].includes(deal.quality) ? deal.quality : null;
   const placement = featured ? "featured_deal" : "product_grid";
 
   return (
