@@ -8,6 +8,7 @@ import { HeroSection } from "./components/HeroSection";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { getStoreLogo } from "./lib/partners";
+import { productCardCopy } from "./lib/product-card";
 import {
   getCheckedTime,
   getEligibleDeals,
@@ -19,13 +20,15 @@ import {
 } from "./lib/deals";
 import type { PreparedDeal, SortOption } from "./types";
 
-const categories = [
-  "All", "Laptops", "Phones", "Tablets", "Gaming", "GPUs",
-  "Monitors", "SSDs", "TVs", "Hardware", "Accessories", "Other",
-];
+const quickCategories = ["All", "Gaming", "GPUs", "Laptops", "SSDs"];
+const extraCategories = ["Phones", "Tablets", "Monitors", "TVs", "Hardware", "Accessories", "Other"];
 const dealPageSize = 16;
 const offerPageSize = 6;
 const sortByDate = (first: PreparedDeal, second: PreparedDeal) => getCheckedTime(second) - getCheckedTime(first);
+
+function normalizeSearch(value: string) {
+  return value.toLowerCase().replace(/\b(\d+)\s*(gb|tb)\b/g, "$1$2").trim();
+}
 
 const sorters: Record<SortOption, (first: PreparedDeal, second: PreparedDeal) => number> = {
   featured: sortByDate,
@@ -82,7 +85,9 @@ function ProductCard({
   featured: boolean;
   hasDetails: boolean;
 }) {
-  const title = deal.cleanTitle || deal.title;
+  const title = deal.title;
+  const copy = productCardCopy(title, deal.category);
+  const cta = "View at " + (deal.merchant || getStoreLogo(deal)?.alt || "retailer");
   const checked = formatDate(deal.lastCheckedAt || deal.timestamp);
   const condition = ["Used", "Refurbished", "Open Box"].includes(deal.quality) ? deal.quality : null;
   const placement = featured ? "featured_deal" : "product_grid";
@@ -91,14 +96,21 @@ function ProductCard({
     <article className={featured ? "product-card product-featured" : "product-card"}>
       <div className="product-visual">
         <ProductPhoto key={deal.image} deal={deal} />
-        {featured && <span className="featured-tag">Featured deal</span>}
+        {featured && <span className="featured-tag">Goblin’s pick</span>}
         {condition && <span className="condition-tag">{condition}</span>}
       </div>
       <div className="product-content">
         <div className="product-meta"><Merchant deal={deal} /><span>{deal.category}</span></div>
         <h3>
-          {hasDetails ? <Link href={"/deals/" + deal.slug}>{title}</Link> : title}
+          {hasDetails ? <Link href={"/deals/" + deal.slug}>{copy.name}</Link> : copy.name}
         </h3>
+        {copy.specs && <p className="product-specs">{copy.specs}</p>}
+        {copy.name !== title && (
+          <details className="product-full-title">
+            <summary>Full product name</summary>
+            <p>{title}</p>
+          </details>
+        )}
         {variants.length > 0 && (
           <details className="colour-options">
             <summary>More colours ({variants.length})</summary>
@@ -121,11 +133,11 @@ function ProductCard({
           className={featured ? "store-button store-button-featured" : "store-button"}
           placement={placement}
           trackAsTopDeal={featured}
-          ariaLabel={"View deal for " + title}
+          ariaLabel={cta + " – " + title}
         >
-          View deal <span aria-hidden="true">↗</span>
+          <span className="store-button-label">{cta}</span> <span aria-hidden="true">↗</span>
         </AffiliateDealLink>
-        {checked && <div className="checked-date">Feed checked {checked}</div>}
+        <div className="checked-date">{checked && "Feed checked " + checked}</div>
       </div>
     </article>
   );
@@ -134,6 +146,7 @@ function ProductCard({
 export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
   const [deals, setDeals] = useState(initialDeals);
   const [category, setCategory] = useState("All");
+  const [showAllCategories, setShowAllCategories] = useState(false);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("featured");
   const [dealLimit, setDealLimit] = useState(dealPageSize);
@@ -199,11 +212,15 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
     return counts;
   }, [products]);
 
-  const query = search.trim().toLowerCase();
+  const query = normalizeSearch(search);
   const productGroups = useMemo(() => {
+    const terms = query.split(/\s+/).filter(Boolean);
     const matches = products
-      .filter((deal) => (category === "All" || deal.category === category)
-        && [deal.title, deal.cleanTitle, deal.merchant].some((value) => value?.toLowerCase().includes(query)))
+      .filter((deal) => {
+        if (category !== "All" && deal.category !== category) return false;
+        const haystack = normalizeSearch([deal.title, deal.cleanTitle, deal.merchant].join(" "));
+        return terms.every((term) => haystack.includes(term));
+      })
       .sort(sorters[sort]);
 
     if (sort === "featured" && category === "All" && !query) {
@@ -212,6 +229,23 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
     }
     return groupPhoneDeals(matches);
   }, [products, query, category, sort, featuredRow]);
+
+  function categoryButton(item: string, className?: string) {
+    return (
+      <button
+        key={item}
+        type="button"
+        className={className}
+        aria-pressed={category === item}
+        onClick={() => {
+          setCategory(item);
+          setDealLimit(dealPageSize);
+        }}
+      >
+        {item === "All" ? "All deals" : item} <span>{categoryCounts.get(item) || 0}</span>
+      </button>
+    );
+  }
 
   return (
     <>
@@ -232,7 +266,7 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
                   id="deal-search"
                   type="search"
                   aria-label="Search deals"
-                  placeholder="Search products or retailers"
+                  placeholder="Try RTX 5070, 1TB SSD…"
                   value={search}
                   onChange={(event) => {
                     setSearch(event.target.value);
@@ -242,20 +276,20 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
               </label>
             </div>
 
-            <div className="category-list" role="group" aria-label="Filter by category">
-              {categories.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={category === item}
-                  onClick={() => {
-                    setCategory(item);
-                    setDealLimit(dealPageSize);
-                  }}
-                >
-                  {item === "All" ? "All deals" : item} <span>{categoryCounts.get(item) || 0}</span>
-                </button>
-              ))}
+            <div className="category-list" data-expanded={showAllCategories} role="group" aria-label="Filter by category">
+              {quickCategories.map((item) => categoryButton(item))}
+              <button
+                type="button"
+                className="category-toggle"
+                aria-expanded={showAllCategories}
+                aria-controls="extra-categories"
+                onClick={() => setShowAllCategories((expanded) => !expanded)}
+              >
+                {showAllCategories ? "Fewer categories" : "All categories"}
+              </button>
+              <div id="extra-categories" className="extra-categories">
+                {extraCategories.map((item) => categoryButton(item, "extra-category"))}
+              </div>
             </div>
 
             <div className="catalogue-toolbar">
@@ -320,7 +354,7 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
           <section id="offers" className="offers-section" aria-labelledby="offers-title">
             <div className="catalogue-header">
               <div>
-                <h2 id="offers-title">Retailer offers</h2>
+                <h2 id="offers-title">Offers &amp; codes</h2>
                 <p>Promotions and voucher codes from our partners.</p>
               </div>
               <label className="sort-control">

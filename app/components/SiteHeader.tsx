@@ -14,7 +14,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main navigation" className="store-nav">
           <Link href="/#deals">Deals</Link>
-          <Link href="/#offers">Offers</Link>
+          <Link href="/#offers">Offers &amp; codes</Link>
           <Link href="/#about">About</Link>
         </nav>
         <Link href="/#deal-search" className="header-search">

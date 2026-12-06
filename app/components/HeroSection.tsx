@@ -6,7 +6,7 @@ export function HeroSection() {
         <p>Find deals on laptops, phones, PC hardware and more from UK retailers.</p>
         <div className="hero-actions">
           <a className="hero-primary" href="#deals">Browse deals <span aria-hidden="true">↓</span></a>
-          <a className="hero-secondary" href="#offers">Retailer offers <span aria-hidden="true">↗</span></a>
+          <a className="hero-secondary" href="#offers">Offers &amp; codes <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
