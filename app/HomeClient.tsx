@@ -24,6 +24,7 @@ const quickCategories = ["All", "Gaming", "GPUs", "Laptops", "SSDs"];
 const extraCategories = ["Phones", "Tablets", "Monitors", "TVs", "Hardware", "Accessories", "Other"];
 const dealPageSize = 16;
 const offerPageSize = 6;
+const deliveryCutoff = Date.parse("2026-12-21T15:00:00Z");
 const sortByDate = (first: PreparedDeal, second: PreparedDeal) => getCheckedTime(second) - getCheckedTime(first);
 
 function normalizeSearch(value: string) {
@@ -177,8 +178,13 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
       }
     }
 
+    const remaining = deliveryCutoff - Date.now();
+    const timer = remaining > 0 ? window.setTimeout(() => setNow(Date.now()), remaining) : undefined;
     void refresh();
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
 
   const { products, offers, eligibleIds, featured, featuredRow } = useMemo(() => {
@@ -200,6 +206,7 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
     };
   }, [deals, now]);
 
+  const showDeliveryNotice = now !== null && now < deliveryCutoff && ["", "Box", "Laptop Outlet"].includes(retailer);
   const retailers = [...new Set(offers.map((offer) => offer.merchant || offer.source))].sort();
   const shownOffers = retailer
     ? offers.filter((offer) => (offer.merchant || offer.source) === retailer)
@@ -369,8 +376,15 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
               </label>
             </div>
 
-            {shownOffers.length ? (
+            {shownOffers.length || showDeliveryNotice ? (
               <div className="offer-grid">
+                {showDeliveryNotice && (
+                  <article className="offer-card">
+                    <h3>Christmas delivery: Box and Laptop Outlet</h3>
+                    <p>Box and Laptop Outlet list 3 pm UK time on 21 December as their Christmas delivery cutoff. Check the delivery estimate for your item and postcode at checkout.</p>
+                    <p><a href="https://box.co.uk/delivery-info">Box delivery information</a> and <a href="https://www.laptopoutlet.co.uk/delivery-info">Laptop Outlet delivery information</a></p>
+                  </article>
+                )}
                 {shownOffers.slice(0, offerLimit).map((offer) => {
                   const expiry = formatDate(offer.offerEndDate);
                   return (
