@@ -251,10 +251,20 @@ a, button, select, summary, input { -webkit-tap-highlight-color: transparent; }
 }
 .holiday-trim { z-index: -1; }
 .holiday-hat { height: 100%; }
-.holiday-lights ellipse { animation: holiday-glimmer 5.6s ease-in-out infinite alternate; }
-.holiday-lights ellipse:nth-of-type(2) { animation-delay: -2s; }
-.holiday-lights ellipse:nth-of-type(3) { animation-delay: -4s; }
-@keyframes holiday-glimmer { from { opacity: .65; } to { opacity: .92; } }
+.holiday-lights ellipse {
+  rx: 2.6px;
+  ry: 3.4px;
+  color: #ffd369;
+  fill: currentColor;
+  filter: drop-shadow(0 0 2px currentColor);
+  animation: holiday-glimmer 4.8s ease-in-out infinite;
+}
+.holiday-lights ellipse:nth-of-type(2) { color: #ff897e; animation-delay: -1.6s; }
+.holiday-lights ellipse:nth-of-type(3) { color: #99e8b3; animation-delay: -3.2s; }
+@keyframes holiday-glimmer {
+  0%, 100% { opacity: .2; }
+  45%, 55% { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .holiday-lights ellipse { animation: none; opacity: .82; }
+  .holiday-lights ellipse { animation: none; opacity: .85; }
 }
