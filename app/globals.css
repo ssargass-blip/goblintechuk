@@ -242,3 +242,19 @@ a, button, select, summary, input { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+.holiday-trim, .holiday-hat, .holiday-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.holiday-trim { z-index: -1; }
+.holiday-hat { height: 100%; }
+.holiday-lights ellipse { animation: holiday-glimmer 5.6s ease-in-out infinite alternate; }
+.holiday-lights ellipse:nth-of-type(2) { animation-delay: -2s; }
+.holiday-lights ellipse:nth-of-type(3) { animation-delay: -4s; }
+@keyframes holiday-glimmer { from { opacity: .65; } to { opacity: .92; } }
+@media (prefers-reduced-motion: reduce) {
+  .holiday-lights ellipse { animation: none; opacity: .82; }
+}
