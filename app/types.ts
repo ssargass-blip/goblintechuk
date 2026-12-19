@@ -17,6 +17,7 @@ export type Deal = {
   lastCheckedAt?: string;
   dealType?: string;
   offerId?: string;
+  offerCode?: string;
   offerStartDate?: string;
   offerEndDate?: string;
   offerStatus?: string;

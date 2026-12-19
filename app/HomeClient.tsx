@@ -197,9 +197,12 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
       products: deals.filter((deal) => !isOffer(deal) && isAffiliateDeal(deal)),
       offers: deals.filter((deal) => {
         if (!isOffer(deal) || !isAffiliateDeal(deal)) return false;
+        if (now === null) return true;
+        const start = Date.parse(deal.offerStartDate || "");
         const expiry = Date.parse(deal.offerEndDate || "");
-        return now === null || !Number.isFinite(expiry) || expiry >= now;
-      }),
+        return (!Number.isFinite(start) || start <= now) &&
+          (!Number.isFinite(expiry) || expiry > now);
+      }).sort((a, b) => Number(Boolean(b.offerCode)) - Number(Boolean(a.offerCode))),
       eligibleIds: new Set(eligible.map((deal) => deal.dealId)),
       featured: eligible[0],
       featuredRow: [...firstByCategory.values()].slice(0, 4),
@@ -390,7 +393,8 @@ export function HomeClient({ initialDeals }: { initialDeals: PreparedDeal[] }) {
                   return (
                     <article className="offer-card" key={offer.dealId}>
                       <Merchant deal={offer} />
-                      <h3>{offer.cleanTitle || offer.title}</h3>
+                      <h3>{offer.title}</h3>
+                      {offer.offerCode && <p>Code <code>{offer.offerCode}</code></p>}
                       {expiry && <p>Ends {expiry}</p>}
                       {offer.description && offer.description !== offer.title && (
                         <details className="offer-description">
