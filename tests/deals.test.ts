@@ -85,6 +85,14 @@ test("Back to the Office links route through its Awin programme", () => {
   assert.equal(affiliateUrl.searchParams.get("clickref2"), "product_grid");
 });
 
+test("Xiaomi UK preserves the selected variant in Awin links", () => {
+  const link = "https://www.mi.com/uk/product/xiaomi-pad-8/?skupanel=1&gid=42";
+  const url = new URL(getAffiliateUrl({ ...fixture, merchant: "Xiaomi UK", link }));
+  assert.equal(url.searchParams.get("awinmid"), "23680");
+  assert.equal(url.searchParams.get("awinaffid"), "2936395");
+  assert.equal(url.searchParams.get("ued"), link);
+});
+
 test("HONOR UK links route through its Awin programme", () => {
   const deal = prepareDeal({ ...fixture, merchant: "HONOR UK", source: "HONOR UK Awin Product Feed", link: "https://www.honor.com/uk/tablets/honor-magicpad/" });
   const url = new URL(getAffiliateUrl(deal, "deal_page"));

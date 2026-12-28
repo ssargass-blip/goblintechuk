@@ -58,6 +58,7 @@ export function getAwinMerchantId(deal: Deal) {
   const merchant = deal.merchant?.trim().toLowerCase();
   const link = (deal.link || "").toLowerCase();
 
+  if (merchant === "xiaomi uk" || merchant === "xiaomi") return "23680";
   if (merchant === "honor uk" || merchant === "honor") return "28529";
   if (merchant === "back market uk") return "25205";
   if (merchant === "back to the office") return "61655";
