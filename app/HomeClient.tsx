@@ -21,7 +21,7 @@ import {
 import type { PreparedDeal, SortOption } from "./types";
 
 const quickCategories = ["All", "Gaming", "GPUs", "Laptops", "SSDs"];
-const extraCategories = ["Phones", "Tablets", "Monitors", "TVs", "Hardware", "Accessories", "Other"];
+const extraCategories = ["Phones", "Tablets", "Monitors", "TVs", "Projectors", "Hardware", "Accessories", "Other"];
 const dealPageSize = 16;
 const offerPageSize = 6;
 const deliveryCutoff = Date.parse("2026-12-21T15:00:00Z");
