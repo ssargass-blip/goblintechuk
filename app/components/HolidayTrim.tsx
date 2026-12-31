@@ -30,6 +30,31 @@ export function HolidayTrim() {
   if (!visible) return null;
   return (
     <div className="holiday-trim" aria-hidden="true">
+      <span className="new-year-greeting">Happy New Year <strong>2027</strong></span>
+      <svg className="new-year-sky" viewBox="0 0 160 80" fill="none">
+        {[{ x: 35, y: 44 }, { x: 112, y: 29 }].map(({ x, y }) => (
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <g className="new-year-burst">
+              {Array.from({ length: 26 }, (_, index) => {
+                const angle = index * 2.4;
+                const radius = 13 + (index * 7) % 17;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                const fall = 3 + index % 6;
+                return (
+                  <g key={index} opacity={0.55 + (index % 4) * 0.13}>
+                    <path d={`M ${x * .3} ${y * .3} Q ${x * .8} ${y * .8} ${x} ${y + fall}`}
+                      pathLength="1" className="new-year-trail" stroke="currentColor"
+                      strokeWidth={index % 3 ? .65 : 1.1} strokeLinecap="round" />
+                    <circle className="new-year-ember" cx={x} cy={y + fall}
+                      r={index % 4 ? .65 : 1} fill="currentColor" />
+                  </g>
+                );
+              })}
+            </g>
+          </g>
+        ))}
+      </svg>
       <svg className="holiday-hat" viewBox="0 0 540 180" preserveAspectRatio="xMaxYMid slice">
         <g transform="rotate(-9 408 102)">
           <path d="M396 102 Q400 83 410 82 Q419 81 423 91 Q418 88 415 90 L419 101 Z" fill="#b8323e" stroke="#69212a" strokeWidth=".9" />
